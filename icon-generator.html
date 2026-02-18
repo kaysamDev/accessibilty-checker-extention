@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Icon Generator</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        margin: 0;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      }
+      .container {
+        background: white;
+        padding: 2rem;
+        border-radius: 1rem;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        text-align: center;
+      }
+      h1 {
+        color: #333;
+        margin-bottom: 0.5rem;
+      }
+      p {
+        color: #666;
+        margin-bottom: 2rem;
+      }
+      .icons {
+        display: flex;
+        gap: 2rem;
+        margin-bottom: 2rem;
+      }
+      canvas {
+        border: 1px solid #ddd;
+        border-radius: 8px;
+      }
+      button {
+        background: #3b82f6;
+        color: white;
+        border: none;
+        padding: 0.75rem 1.5rem;
+        border-radius: 0.5rem;
+        font-size: 1rem;
+        cursor: pointer;
+        margin: 0.5rem;
+      }
+      button:hover {
+        background: #2563eb;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Accessibility Checker Icons</h1>
+      <p>Click the buttons below to download extension icons</p>
+
+      <div class="icons">
+        <div>
+          <canvas id="icon16" width="16" height="16"></canvas>
+          <p>16x16</p>
+        </div>
+        <div>
+          <canvas id="icon48" width="48" height="48"></canvas>
+          <p>48x48</p>
+        </div>
+        <div>
+          <canvas id="icon128" width="128" height="128"></canvas>
+          <p>128x128</p>
+        </div>
+      </div>
+
+      <button onclick="downloadIcon(16)">Download 16x16</button>
+      <button onclick="downloadIcon(48)">Download 48x48</button>
+      <button onclick="downloadIcon(128)">Download 128x128</button>
+    </div>
+
+    <script>
+      function drawIcon(canvas, size) {
+        const ctx = canvas.getContext('2d');
+
+        // Background gradient
+        const gradient = ctx.createLinearGradient(0, 0, size, size);
+        gradient.addColorStop(0, '#3B82F6');
+        gradient.addColorStop(1, '#8B5CF6');
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, size, size);
+
+        // Draw accessibility icon (simplified)
+        ctx.strokeStyle = 'white';
+        ctx.fillStyle = 'white';
+        ctx.lineWidth = size / 20;
+
+        const centerX = size / 2;
+        const centerY = size / 2;
+        const radius = size / 3;
+
+        // Head
+        ctx.beginPath();
+        ctx.arc(centerX, centerY - radius / 2, size / 10, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Body/check mark
+        ctx.beginPath();
+        ctx.moveTo(centerX - radius / 2, centerY);
+        ctx.lineTo(centerX - radius / 6, centerY + radius / 3);
+        ctx.lineTo(centerX + radius / 2, centerY - radius / 4);
+        ctx.stroke();
+
+        // Circle around
+        ctx.beginPath();
+        ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      // Draw all icons
+      drawIcon(document.getElementById('icon16'), 16);
+      drawIcon(document.getElementById('icon48'), 48);
+      drawIcon(document.getElementById('icon128'), 128);
+
+      function downloadIcon(size) {
+        const canvas = document.getElementById(`icon${size}`);
+        const link = document.createElement('a');
+        link.download = `icon${size}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      }
+    </script>
+  </body>
+</html>
